@@ -36,6 +36,7 @@
   --noise: 0;
 }
 
+
 @plugin "daisyui/theme" {
   name: "seva-dark";
   default: false;
