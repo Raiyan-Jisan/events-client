@@ -3,11 +3,25 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI);
+const uri = process.env.MONGODB_URI;
+
+if (!uri) {
+  throw new Error("Please define the MONGODB_URI environment variable");
+}
+
+const globalForMongo = globalThis;
+
+if (!globalForMongo._mongoClientPromise) {
+  const client = new MongoClient(uri);
+  globalForMongo._mongoClientPromise = client.connect();
+}
+
+const client = await globalForMongo._mongoClientPromise;
 const db = client.db("eventsDB");
 
 export const auth = betterAuth({
-  database: mongodbAdapter(db, { client }),
+  baseURL: process.env.BETTER_AUTH_URL,
+  database: mongodbAdapter(db),
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
