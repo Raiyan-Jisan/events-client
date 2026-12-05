@@ -21,7 +21,7 @@ const RegisterPage = () => {
     const image = form.image.value;
     const password = form.password.value;
 
-    // পাসওয়ার্ড ভ্যালিডেশন
+    // password validation
     if (password.length < 6) {
       toast.error("Password must be at least 6 characters");
       return;
