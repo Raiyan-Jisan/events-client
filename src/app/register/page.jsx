@@ -4,13 +4,29 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { FiEye, FiEyeOff } from "react-icons/fi";
+import { FiCheck, FiEye, FiEyeOff, FiX } from "react-icons/fi";
 import { authClient } from "@/lib/auth-client";
 
 const RegisterPage = () => {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [password, setPassword] = useState("");
+
+  const rules = [
+    {
+      label: "At least one uppercase letter (A-Z)",
+      valid: /[A-Z]/.test(password),
+    },
+    {
+      label: "At least one lowercase letter (a-z)",
+      valid: /[a-z]/.test(password),
+    },
+    {
+      label: "Minimum 6 characters",
+      valid: password.length >= 6,
+    },
+  ];
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -19,7 +35,6 @@ const RegisterPage = () => {
     const name = form.name.value;
     const email = form.email.value;
     const image = form.image.value;
-    const password = form.password.value;
 
     // password validation
     if (password.length < 6) {
@@ -107,6 +122,8 @@ const RegisterPage = () => {
                   name="password"
                   type={showPassword ? "text" : "password"}
                   required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="Uppercase, lowercase, 6+ characters"
                   className="input w-full pr-10"
                 />
@@ -119,6 +136,19 @@ const RegisterPage = () => {
                   {showPassword ? <FiEyeOff /> : <FiEye />}
                 </button>
               </div>
+
+              <ul className="mt-2 space-y-1 text-xs">
+                {rules.map((rule) => (
+                  <li
+                    key={rule.label}
+                    className={`flex items-center gap-2 ${
+                      rule.valid ? "text-success" : "opacity-60"
+                    }`}
+                  >
+                    {rule.valid ? <FiCheck /> : <FiX />} {rule.label}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <button
