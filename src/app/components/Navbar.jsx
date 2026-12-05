@@ -113,7 +113,14 @@ const Navbar = () => {
                   tabIndex={0}
                   className="menu dropdown-content z-50 mt-3 w-56 rounded-box bg-base-100 p-2 shadow-lg"
                 >
-                  <li className="menu-title truncate">{user.name}</li>
+                  <li className="menu-title normal-case">
+                     <span className="block truncate font-semibold text-base-content">
+                               {user.name}
+                                 </span>
+                                 <span className="block truncate text-xs font-normal">
+                               {user.email}
+                                   </span>
+                  </li>
                   <li>
                     <Link href="/create-event" onClick={closeMenu}>
                       Create Event
